@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Tecnico Erigere 2.0 | Ing. Giuseppe Cuzzilla & Arch. Veronica Bruzzaniti - Bovalino</title>
+    <meta name="description" content="Studio Tecnico Erigere 2.0 dell'Ing. Giuseppe Cuzzilla e dell'Arch. Veronica Bruzzaniti a Bovalino (Via F.lli Bandiera). Progettazione BIM, pratiche edilizie, ristrutturazioni, APE, sicurezza cantieri, topografia con GPS e Drone, successioni, calcoli strutturali e progettazione architettonica.">
+    <style>
+        :root {
+            --primary: #1a2e44;
+            --primary-light: #2c4a6b;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* Header & Nav */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .logo-badge {
+            background: var(--primary);
+            color: var(--white);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            padding: 9px 18px;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f1c2b 100%);
+            color: var(--white);
+            padding: 90px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 32px;
+            max-width: 680px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Highlights Bar */
+        .highlights {
+            background-color: var(--bg-light);
+            border-bottom: 1px solid var(--border);
+            padding: 28px 0;
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .highlight-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .highlight-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .highlight-text strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .highlight-text span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.1rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 28px 24px;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            border-color: var(--accent);
+        }
+
+        .service-icon {
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            display: inline-block;
+            background: #fef3c7;
+            color: var(--accent);
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* About / Studio Section */
+        .about-section {
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .about-content p {
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .team-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .team-member {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+
+        .team-member strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.98rem;
+        }
+
+        .team-member span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 2px;
+        }
+
+        .team-member a {
+            display: inline-block;
+            margin-top: 6px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+        }
+
+        .team-member a:hover {
+            text-decoration: underline;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 26px;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .about-card {
+            background: var(--primary);
+            color: var(--white);
+            padding: 36px;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(26, 46, 68, 0.15);
+        }
+
+        .about-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: #fbbf24;
+        }
+
+        .about-card p {
+            color: #e2e8f0;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .tech-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tech-badge {
+            background: rgba(255,255,255,0.12);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 48px;
+        }
+
+        .contact-info-box {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 32px;
+        }
+
+        .contact-info-box h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .info-row {
+            margin-bottom: 20px;
+        }
+
+        .info-row strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .info-row span, .info-row a {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.98rem;
+        }
+
+        .info-row a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .professional-contact {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .map-placeholder {
+            margin-top: 24px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            border: 1px dashed #94a3b8;
+        }
+
+        .map-placeholder p {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .contact-form {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 32px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        #form-feedback {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f1c2b;
+            color: #94a3b8;
+            padding: 48px 0 28px;
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            margin-bottom: 36px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 14px;
+            font-size: 1.05rem;
+        }
+
+        .footer-col p {
+            margin-bottom: 8px;
+        }
+
+        .footer-col a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: #fbbf24;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            nav ul {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .about-grid, .contact-grid, .team-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <span class="logo-badge">E 2.0</span>
+                Studio Tecnico <span>Erigere 2.0</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#servizi">Servizi</a></li>
+                    <li><a href="#tecnologie">Lo Studio &amp; BIM</a></li>
+                    <li><a href="#contatti">Contatti</a></li>
+                </ul>
+            </nav>
+            <a href="#contatti" class="btn nav-cta">Richiedi Consulenza</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Bovalino (RC) &bull; Via F.lli Bandiera</span>
+                <h1>Progettazione BIM, Ingegneria e Rilievi di Precisione</h1>
+                <p>Lo <strong>Studio Tecnico Erigere 2.0</strong> dell'<strong>Ing. Giuseppe Cuzzilla</strong> e dell'<strong>Arch. Veronica Bruzzaniti</strong> affianca privati, imprese ed enti pubblici in ogni fase dell'iter edilizio, architettonico, strutturale e topografico.</p>
+                <div class="hero-buttons">
+                    <a href="#contatti" class="btn">Prenota un Appuntamento</a>
+                    <a href="#servizi" class="btn btn-outline">Scopri i Servizi</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlights -->
+    <div class="highlights">
+        <div class="container highlights-grid">
+            <div class="highlight-item">
+                <div class="highlight-icon">&#128205;</div>
+                <div class="highlight-text">
+                    <strong>Sede a Bovalino</strong>
+                    <span>Via F.lli Bandiera - Locride (RC)</span>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon">&#129514;</div>
+                <div class="highlight-text">
+                    <strong>Progettazione BIM</strong>
+                    <span>Modellazione 3D e coordinamento</span>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon">&#128752;</div>
+                <div class="highlight-text">
+                    <strong>Topografia Avanzata</strong>
+                    <span>Rilievi con GPS e Drone APR</span>
+                </div>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon">&#128209;</div>
+                <div class="highlight-text">
+                    <strong>Consulenza Completa</strong>
+                    <span>Edilizia, Strutture, Catasto e Sicurezza</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Servizi -->
+    <section id="servizi">
+        <div class="container">
+            <div class="section-header">
+                <h2>I Nostri Servizi Tecnici</h2>
+                <p>Competenze multidisciplinari e flussi digitali integrati per risolvere con rigore e tempestività ogni esigenza legata al patrimonio immobiliare e al cantiere.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#129514;</div>
+                    <h3>Progettazione BIM</h3>
+                    <p>Modellazione informativa 3D (Building Information Modeling), coordinamento interdisciplinare, computazione automatica, clash detection e gestione digitale del ciclo di vita dell'opera.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#127963;</div>
+                    <h3>Progettazione Architettonica</h3>
+                    <p>Progettazione preliminare, definitiva ed esecutiva per nuove costruzioni, ampliamenti e riqualificazione di spazi residenziali e commerciali.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128296;</div>
+                    <h3>Ristrutturazioni</h3>
+                    <p>Direzione lavori, computi metrici, gestione delle detrazioni fiscali e coordinamento completo delle opere di manutenzione straordinaria e restauro.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128196;</div>
+                    <h3>Pratiche Edilizie</h3>
+                    <p>Redazione e presentazione telematica di CILA, SCIA, Permessi di Costruire, sanatorie edilizie, agibilità e consulenza urbanistica.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128208;</div>
+                    <h3>Calcoli Strutturali</h3>
+                    <p>Progettazione strutturale in zona sismica per cemento armato, acciaio e muratura, verifiche di vulnerabilità e pratiche al Genio Civile.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128752;</div>
+                    <h3>Topografia: Rilievi GPS e Drone</h3>
+                    <p>Rilievi plano-altimetrici ad alta precisione con ricevitori GNSS/GPS, fotogrammetria aerea con Drone, riconfinamenti e pratiche catastali (DOCFA / PREGEO).</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#9889;</div>
+                    <h3>Certificazione Energetica (APE)</h3>
+                    <p>Sopralluoghi tecnici, diagnosi energetiche e rilascio dell'Attestato di Prestazione Energetica per compravendite, locazioni e riqualificazioni.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#129686;</div>
+                    <h3>Sicurezza Cantieri</h3>
+                    <p>Incarichi di Coordinatore per la Sicurezza in fase di Progettazione (CSP) ed Esecuzione (CSE), redazione PSC, POS e PiMUS.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128220;</div>
+                    <h3>Successioni e Volture</h3>
+                    <p>Assistenza completa per dichiarazioni di successione telematiche, ricostruzione patrimoniale, stime immobiliari e volture catastali.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tecnologie & Approccio -->
+    <section id="tecnologie" class="about-section">
+        <div class="container about-grid">
+            <div class="about-content">
+                <h2>Innovazione BIM e precisione sul territorio</h2>
+                <p>Lo <strong>Studio Tecnico Erigere 2.0</strong> unisce competenze ingegneristiche e architettoniche agli strumenti digitali più avanzati nel campo del <strong>BIM (Building Information Modeling)</strong>, dei rilievi topografici e della progettazione integrata.</p>
+                
+                <div class="team-cards">
+                    <div class="team-member">
+                        <strong>Ing. Giuseppe Cuzzilla</strong>
+                        <span>Ingegneria, Strutture, BIM &amp; Topografia</span>
+                        <a href="tel:+393471234476">&#128222; 347 123 4476</a>
+                    </div>
+                    <div class="team-member">
+                        <strong>Arch. Veronica Bruzzaniti</strong>
+                        <span>Architettura, Ristrutturazioni &amp; Pratiche</span>
+                        <a href="tel:+393206003386">&#128222; 320 600 3386</a>
+                    </div>
+                </div>
+
+                <ul class="feature-list">
+                    <li>Modellazione BIM architettonica, strutturale e impiantistica (Scan-to-BIM)</li>
+                    <li>Rilievi aerofotogrammetrici con Drone per terreni e coperture inaccessibili</li>
+                    <li>Misurazioni satellitari GPS/GNSS centimetriche</li>
+                    <li>Assistenza diretta presso lo studio di Via F.lli Bandiera a Bovalino</li>
+                </ul>
+            </div>
+            <div class="about-card">
+                <h3>Strumentazione &amp; Ambiti Operativi</h3>
+                <p>Operiamo su Bovalino e in tutta la fascia ionica reggina, offrendo supporto tecnico a privati, studi notarili, amministratori di condominio e imprese edili.</p>
+                <div class="tech-badges">
+                    <span class="tech-badge">Progettazione BIM 3D</span>
+                    <span class="tech-badge">Scan-to-BIM</span>
+                    <span class="tech-badge">Rilievi GPS / GNSS</span>
+                    <span class="tech-badge">Aerofotogrammetria Drone</span>
+                    <span class="tech-badge">CILA / SCIA / PdC</span>
+                    <span class="tech-badge">Genio Civile</span>
+                    <span class="tech-badge">Catasto DOCFA &amp; PREGEO</span>
+                    <span class="tech-badge">CSP / CSE D.Lgs. 81/08</span>
+                    <span class="tech-badge">APE Energetico</span>
+                    <span class="tech-badge">Successioni Telematiche</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contatti -->
+    <section id="contatti">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contatta lo Studio</h2>
+                <p>Hai bisogno di un preventivo, di una modellazione BIM, di una verifica urbanistica o di un rilievo sul posto? Contatta direttamente i nostri professionisti o scrivici.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-box">
+                    <h3>Studio Tecnico Erigere 2.0</h3>
+                    
+                    <div class="info-row">
+                        <strong>Sede Operativa</strong>
+                        <span>Via F.lli Bandiera &mdash; 89034 Bovalino (RC), Italia</span>
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Contatti Diretti Professionisti</strong>
+                        <div class="professional-contact">
+                            <strong>Ing. Giuseppe Cuzzilla:</strong> <a href="tel:+393471234476">347 123 4476</a>
+                        </div>
+                        <div class="professional-contact">
+                            <strong>Arch. Veronica Bruzzaniti:</strong> <a href="tel:+393206003386">320 600 3386</a>
+                        </div>
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Email Studio</strong>
+                        <a href="mailto:erigere2.0@gmail.com">erigere2.0@gmail.com</a>
+                    </div>
+
+                    <div class="info-row">
+                        <strong>Ricevimento</strong>
+                        <span>Si riceve su appuntamento presso lo studio di Bovalino o tramite sopralluogo tecnico.</span>
+                    </div>
+
+                    <div class="map-placeholder">
+                        <p><strong>Sede:</strong> Via F.lli Bandiera, Bovalino (RC)</p>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Via+Fratelli+Bandiera+Bovalino+RC" target="_blank" rel="noopener noreferrer" class="btn" style="padding: 8px 16px; font-size: 0.85rem;">Apri su Google Maps</a>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="studioForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label for="nome">Nome e Cognome *</label>
+                            <input type="text" id="nome" name="nome" required placeholder="Es. Mario Rossi">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contatto">Telefono o Email *</label>
+                            <input type="text" id="contatto" name="contatto" required placeholder="Es. 333 1234567 oppure mario@email.it">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="servizio">Servizio di interesse</label>
+                            <select id="servizio" name="servizio">
+                                <option value="Progettazione BIM">Progettazione BIM / Modellazione 3D</option>
+                                <option value="Pratiche Edilizie">Pratiche Edilizie (CILA, SCIA, Sanatorie)</option>
+                                <option value="Progettazione e Ristrutturazione">Progettazione Architettonica / Ristrutturazione</option>
+                                <option value="Topografia GPS e Drone">Topografia, Rilievi GPS / Drone e Catasto</option>
+                                <option value="Calcoli Strutturali">Calcoli Strutturali / Genio Civile</option>
+                                <option value="APE">Attestato di Prestazione Energetica (APE)</option>
+                                <option value="Sicurezza Cantieri">Sicurezza Cantieri (CSP / CSE)</option>
+                                <option value="Successioni">Successioni e Volture</option>
+                                <option value="Altro">Altra consulenza tecnica</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="messaggio">Descrizione della richiesta *</label>
+                            <textarea id="messaggio" name="messaggio" rows="4" required placeholder="Descrivi brevemente l'immobile o l'intervento richiesto..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn" style="width: 100%;">Prepara Email per lo Studio</button>
+                        <div id="form-feedback">
+                            Apertura del client email verso <strong>erigere2.0@gmail.com</strong> in corso... In alternativa puoi contattare direttamente l'Ing. Cuzzilla (347 123 4476) o l'Arch. Bruzzaniti (320 600 3386).
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Studio Tecnico Erigere 2.0</h4>
+                    <p>Ing. Giuseppe Cuzzilla &amp; Arch. Veronica Bruzzaniti</p>
+                    <p>Progettazione BIM e architettonica, ingegneria strutturale, topografia GPS/Drone e sicurezza cantieri.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Dove Siamo</h4>
+                    <p>Via F.lli Bandiera</p>
+                    <p>89034 Bovalino (RC) - Calabria</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contatti Rapidi</h4>
+                    <p>Ing. G. Cuzzilla: <a href="tel:+393471234476">347 123 4476</a></p>
+                    <p>Arch. V. Bruzzaniti: <a href="tel:+393206003386">320 600 3386</a></p>
+                    <p>Email: <a href="mailto:erigere2.0@gmail.com">erigere2.0@gmail.com</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Studio Tecnico Erigere 2.0 &mdash; Tutti i diritti riservati.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const contatto = document.getElementById('contatto').value.trim();
+            const servizio = document.getElementById('servizio').value;
+            const messaggio = document.getElementById('messaggio').value.trim();
+
+            const subject = encodeURIComponent("Richiesta Consulenza (" + servizio + ") - " + nome);
+            const body = encodeURIComponent(
+                "Nome e Cognome: " + nome + "
+" +
+                "Recapito: " + contatto + "
+" +
+                "Servizio richiesto: " + servizio + "
+
+" +
+                "Descrizione:
+" + messaggio
+            );
+
+            const feedback = document.getElementById('form-feedback');
+            feedback.style.display = 'block';
+
+            window.location.href = "mailto:erigere2.0@gmail.com?subject=" + subject + "&body=" + body;
+        }
+    </script>
+</body>
+</html>
